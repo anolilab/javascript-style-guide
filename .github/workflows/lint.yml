@@ -8,7 +8,7 @@ jobs:
         permissions:
             contents: "read"
             pull-requests: "read"
-        uses: "anolilab/workflows/.github/workflows/lint.yml@e0bf8c3215311c2f9f74daceea7c292e4dc520d7" # v26.0.5
+        uses: "anolilab/workflows/.github/workflows/lint.yml@24c7a0fcf8d2b5c679592b083229f6abf2fda0e0" # v26.1.0
         with:
             lint_eslint: true
             lint_types: true

@@ -20,7 +20,7 @@ export default createConfig<OptionsPackageJson>("js", async (config) => {
                     document: "readonly",
                     navigator: "readonly",
                     window: "readonly",
-                    ...packageJson.type === "module"
+                    ...(packageJson.type === "module"
                         ? {
                             __dirname: "off",
                             __filename: "off",
@@ -32,7 +32,7 @@ export default createConfig<OptionsPackageJson>("js", async (config) => {
                             __filename: true,
                             exports: true,
                             require: true,
-                        },
+                        }),
                 },
                 parserOptions: {
                     ecmaFeatures: {

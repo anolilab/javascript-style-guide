@@ -5,7 +5,7 @@ import type { OptionsFiles, OptionsIsInEditor, OptionsOverrides, OptionsPnpm, Ty
 import { createConfig } from "../../utils/create-config";
 import interopDefault from "../../utils/interop-default";
 
-const detectCatalogUsage = async (): Promise<boolean> => {
+const hasCatalogUsage = async (): Promise<boolean> => {
     const workspaceFile = await findUp("pnpm-workspace.yaml");
 
     if (!workspaceFile) {
@@ -22,7 +22,7 @@ const detectCatalogUsage = async (): Promise<boolean> => {
 };
 
 export default createConfig<OptionsFiles & OptionsIsInEditor & OptionsOverrides & OptionsPnpm>("all", async (options) => {
-    const { catalogs = await detectCatalogUsage(), isInEditor = false, json = true, sort = true, yaml = true } = options;
+    const { catalogs = await hasCatalogUsage(), isInEditor = false, json = true, sort = true, yaml = true } = options;
 
     const [yamlParser, pluginYaml, pluginPnpm, jsoncParser] = await Promise.all([
         interopDefault(import("yaml-eslint-parser")),
@@ -44,7 +44,7 @@ export default createConfig<OptionsFiles & OptionsIsInEditor & OptionsOverrides 
                 pnpm: pluginPnpm,
             },
             rules: {
-                ...catalogs && {
+                ...(catalogs && {
                     "pnpm/json-enforce-catalog": [
                         "error",
                         {
@@ -52,7 +52,7 @@ export default createConfig<OptionsFiles & OptionsIsInEditor & OptionsOverrides 
                             ignores: ["@types/vscode"],
                         },
                     ],
-                },
+                }),
                 "pnpm/json-prefer-workspace-settings": ["error", { autofix: !isInEditor }],
                 "pnpm/json-valid-catalog": ["error", { autofix: !isInEditor }],
             },

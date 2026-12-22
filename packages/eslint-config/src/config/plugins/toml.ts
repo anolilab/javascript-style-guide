@@ -20,7 +20,7 @@ export default createConfig<OptionsFiles & OptionsOverrides & OptionsStylistic>(
                 toml: pluginToml,
             },
             rules: {
-                ...stylistic && { "@stylistic/spaced-comment": "off" },
+                ...(stylistic && { "@stylistic/spaced-comment": "off" }),
 
                 "toml/comma-style": "error",
                 "toml/keys-order": "error",
@@ -32,7 +32,7 @@ export default createConfig<OptionsFiles & OptionsOverrides & OptionsStylistic>(
 
                 "toml/vue-custom-block/no-parsing-error": "error",
 
-                ...stylistic && {
+                ...(stylistic && {
                     "toml/array-bracket-newline": "error",
                     "toml/array-bracket-spacing": "error",
                     "toml/array-element-newline": "error",
@@ -44,7 +44,7 @@ export default createConfig<OptionsFiles & OptionsOverrides & OptionsStylistic>(
                     "toml/quoted-keys": "error",
                     "toml/spaced-comment": "error",
                     "toml/table-bracket-spacing": "error",
-                },
+                }),
 
                 ...overrides,
             },

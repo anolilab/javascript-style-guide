@@ -48,6 +48,8 @@ export default createConfig<OptionsComponentExtensions & OptionsFiles & OptionsM
             name: "anolilab/markdown/disables/markdown",
             rules: {
                 "@stylistic/indent": "off",
+                // Reads JavaScript comments, which the markdown language does not provide.
+                "@stylistic/spaced-comment": "off",
 
                 "no-irregular-whitespace": "off",
                 "perfectionist/sort-exports": "off",

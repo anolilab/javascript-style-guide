@@ -14,12 +14,12 @@ const unocss = async (options: OptionsUnoCSS): Promise<TypedFlatConfigItem[]> =>
             },
             rules: {
                 "unocss/order": "warn",
-                ...attributify && {
+                ...(attributify && {
                     "unocss/order-attributify": "warn",
-                },
-                ...strict && {
+                }),
+                ...(strict && {
                     "unocss/blocklist": "error",
-                },
+                }),
             },
         },
     ];

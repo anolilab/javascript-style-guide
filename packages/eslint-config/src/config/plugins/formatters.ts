@@ -9,7 +9,7 @@ const mergePrettierOptions = <T extends VendoredPrettierRuleOptions>(options: Ve
     return {
         ...options,
         ...overrides,
-        plugins: [...overrides.plugins ?? [], ...options.plugins ?? []],
+        plugins: [...(overrides.plugins ?? []), ...(options.plugins ?? [])],
     };
 };
 

@@ -30,43 +30,41 @@ const ReactRouterPackages = ["@react-router/node", "@react-router/react", "@reac
 // react-refresh HMR rule does not apply to these patterns.
 const TanstackRouterPackages = ["@tanstack/react-router", "@tanstack/router", "@tanstack/start", "@tanstack/react-start"];
 
-type PluginReactCompiler = {
-    configs: {
-        recommended: {
-            plugins: {
-                "react-compiler": {
-                    rules: {
-                        "react-compiler": Rule.RuleModule;
-                    };
-                };
-            };
-            rules: {
-                "react-compiler/react-compiler": "error";
-            };
-        };
-    };
-};
-
-type PluginReactUnhookify = {
-    rules: {
-        "remove-memo": Rule.RuleModule;
-        "remove-use-callback": Rule.RuleModule;
-        "remove-use-memo": Rule.RuleModule;
-    };
-};
-
 // @see https://github.com/jsx-eslint/eslint-plugin-react
 export default createConfig<
     OptionsFiles & OptionsOverrides & OptionsPackageJson & OptionsReact & OptionsSilentConsoleLogs & OptionsTypeScriptParserOptions & OptionsTypeScriptWithTypes
     // eslint-disable-next-line sonarjs/cognitive-complexity
 >("jsx_and_tsx", async (config, oFiles) => {
+    type PluginReactUnhookify = {
+        rules: {
+            "remove-memo": Rule.RuleModule;
+            "remove-use-callback": Rule.RuleModule;
+            "remove-use-memo": Rule.RuleModule;
+        };
+    };
+    type PluginReactCompiler = {
+        configs: {
+            recommended: {
+                plugins: {
+                    "react-compiler": {
+                        rules: {
+                            "react-compiler": Rule.RuleModule;
+                        };
+                    };
+                };
+                rules: {
+                    "react-compiler/react-compiler": "error";
+                };
+            };
+        };
+    };
     const {
         files = oFiles,
         filesTypeAware = getFilesGlobs("ts"),
         overrides,
         packageJson,
         reactCompiler,
-        reactUnhookify,
+        reactUnhookify = false,
         reactVersion: reactVersionFromOptions,
         silent,
         tsconfigPath,
@@ -196,10 +194,9 @@ export default createConfig<
     }
 
     // Enable react-unhookify if explicitly enabled
-    const hasReactUnhookify = reactUnhookify ?? false;
     let pluginReactUnhookify: PluginReactUnhookify | undefined;
 
-    if (hasReactUnhookify) {
+    if (reactUnhookify) {
         // eslint-disable-next-line no-console
         console.info(`@anolilab/eslint-config enabling react-unhookify plugin\n`);
 
@@ -219,7 +216,7 @@ export default createConfig<
                 "react-x": reactXPlugin,
                 "react-you-might-not-need-an-effect": pluginReactYouMightNotNeedAnEffect,
                 ...(hasReactCompiler && pluginReactCompiler?.configs.recommended.plugins),
-                ...(hasReactUnhookify && pluginReactUnhookify && { "react-unhookify": pluginReactUnhookify }),
+                ...(reactUnhookify && pluginReactUnhookify && { "react-unhookify": pluginReactUnhookify }),
             },
         },
         {
@@ -916,7 +913,7 @@ export default createConfig<
 
                 // React Unhookify rules for removing unnecessary memoization hooks
                 // when using React Compiler
-                ...(hasReactUnhookify &&
+                ...(reactUnhookify &&
                     pluginReactUnhookify && {
                         // Removes React.memo HOC
                         // https://www.npmjs.com/package/@ospm/eslint-plugin-react-unhookify

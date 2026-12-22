@@ -137,7 +137,9 @@ Or you can configure each integration individually, for example:
 // eslint.config.js
 import { createConfig } from "@anolilab/eslint-config";
 
-/** @type {import("@anolilab/eslint-config").PromiseFlatConfigComposer} */
+/**
+@type {import("@anolilab/eslint-config").PromiseFlatConfigComposer}
+ */
 export default createConfig({
     // Enable stylistic formatting rules
     // stylistic: true,
@@ -206,7 +208,9 @@ We also provided the `overrides` options in each integration to make it easier:
 // eslint.config.js
 import { createConfig } from "@anolilab/eslint-config";
 
-/** @type {import("@anolilab/eslint-config").PromiseFlatConfigComposer} */
+/**
+@type {import("@anolilab/eslint-config").PromiseFlatConfigComposer}
+ */
 export default createConfig({
     typescript: {
         overrides: {
@@ -420,7 +424,9 @@ You can optionally enable the [type aware](https://typescript-eslint.io/linting/
 // eslint.config.js
 import { createConfig } from "@anolilab/eslint-config";
 
-/** @type {import("@anolilab/eslint-config").PromiseFlatConfigComposer} */
+/**
+@type {import("@anolilab/eslint-config").PromiseFlatConfigComposer}
+ */
 export default createConfig({
     typescript: {
         tsconfigPath: "tsconfig.json",

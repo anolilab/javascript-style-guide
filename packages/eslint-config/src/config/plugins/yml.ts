@@ -45,7 +45,7 @@ export default createConfig<OptionsFiles & OptionsHasPrettier & OptionsOverrides
 
                 "yaml/vue-custom-block/no-parsing-error": "error",
 
-                ...stylistic && {
+                ...(stylistic && {
                     "yaml/block-mapping-question-indicator-newline": "error",
                     "yaml/block-sequence-hyphen-indicator-newline": "error",
                     "yaml/flow-mapping-curly-newline": "error",
@@ -63,7 +63,7 @@ export default createConfig<OptionsFiles & OptionsHasPrettier & OptionsOverrides
                         },
                     ],
                     "yaml/spaced-comment": "error",
-                },
+                }),
 
                 ...prettierRules,
 

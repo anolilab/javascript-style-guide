@@ -36,14 +36,14 @@ export default createConfig<
                 "antfu/prefer-inline-type-import": "off",
                 "antfu/top-level-function": "off",
 
-                ...lessOpinionated
+                ...(lessOpinionated
                     ? {
                         curly: ["error", "all"],
                     }
                     : {
                         "antfu/curly": "error",
                         "antfu/if-newline": "error",
-                    },
+                    }),
 
                 ...overrides,
             },

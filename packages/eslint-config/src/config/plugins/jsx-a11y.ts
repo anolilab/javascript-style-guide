@@ -5,6 +5,7 @@ import interopDefault from "../../utils/interop-default";
 export default createConfig<OptionsFiles & OptionsOverrides>("jsx_and_tsx", async (config, oFiles) => {
     const { files = oFiles, overrides } = config;
 
+    // eslint-disable-next-line e18e/ban-dependencies -- the suggested replacement renames every rule, a breaking change for consumers
     const jsxA11yPlugin = await interopDefault(import("eslint-plugin-jsx-a11y"));
 
     return [

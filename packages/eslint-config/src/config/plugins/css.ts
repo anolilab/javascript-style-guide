@@ -38,13 +38,13 @@ export default createConfig<OptionsFiles & OptionsOverrides & { tailwind?: boole
                 ...overrides,
             },
 
-            ...tailwind
+            ...(tailwind
             && tailwindCustomSyntax && {
                 languageOptions: {
                     customSyntax: tailwindCustomSyntax.tailwind4,
                     tolerant: true,
                 },
-            },
+            }),
         },
     ];
 });

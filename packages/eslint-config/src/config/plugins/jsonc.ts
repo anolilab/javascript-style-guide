@@ -240,14 +240,14 @@ const jsonc = async (
                     },
                     {
                         order: [
-                            /* Projects */
+                            // Projects
                             "incremental",
                             "composite",
                             "tsBuildInfoFile",
                             "disableSourceOfProjectReferenceRedirect",
                             "disableSolutionSearching",
                             "disableReferencedProjectLoad",
-                            /* Language and Environment */
+                            // Language and Environment
                             "target",
                             "jsx",
                             "jsxFactory",
@@ -261,7 +261,7 @@ const jsonc = async (
                             "emitDecoratorMetadata",
                             "experimentalDecorators",
                             "libReplacement",
-                            /* Modules */
+                            // Modules
                             "baseUrl",
                             "rootDir",
                             "rootDirs",
@@ -279,11 +279,11 @@ const jsonc = async (
                             "allowArbitraryExtensions",
                             "allowImportingTsExtensions",
                             "allowUmdGlobalAccess",
-                            /* JavaScript Support */
+                            // JavaScript Support
                             "allowJs",
                             "checkJs",
                             "maxNodeModuleJsDepth",
-                            /* Type Checking */
+                            // Type Checking
                             "strict",
                             "strictBindCallApply",
                             "strictFunctionTypes",
@@ -303,7 +303,7 @@ const jsonc = async (
                             "noUnusedLocals",
                             "noUnusedParameters",
                             "useUnknownInCatchVariables",
-                            /* Emit */
+                            // Emit
                             "declaration",
                             "declarationDir",
                             "declarationMap",
@@ -327,7 +327,7 @@ const jsonc = async (
                             "sourceMap",
                             "sourceRoot",
                             "stripInternal",
-                            /* Interop Constraints */
+                            // Interop Constraints
                             "allowSyntheticDefaultImports",
                             "esModuleInterop",
                             "forceConsistentCasingInFileNames",
@@ -336,7 +336,7 @@ const jsonc = async (
                             "preserveSymlinks",
                             "verbatimModuleSyntax",
                             "erasableSyntaxOnly",
-                            /* Completeness */
+                            // Completeness
                             "skipDefaultLibCheck",
                             "skipLibCheck",
                         ],
@@ -354,11 +354,11 @@ const jsonc = async (
                 "jsonc/no-comments": "off",
             },
         },
-        ...prettier ? jsoncPlugin.configs["flat/prettier"] : [],
+        ...(prettier ? jsoncPlugin.configs["flat/prettier"] : []),
         {
             files: ["**/*.json", "**/*.jsonc", "**/*.json5"],
             rules: {
-                ...stylistic && {
+                ...(stylistic && {
                     "jsonc/array-bracket-spacing": ["error", "never"],
                     "jsonc/comma-dangle": ["error", "never"],
                     "jsonc/comma-style": ["error", "last"],
@@ -369,7 +369,7 @@ const jsonc = async (
                     "jsonc/object-property-newline": ["error", { allowAllPropertiesOnSameLine: true }],
                     "jsonc/quote-props": "error",
                     "jsonc/quotes": "error",
-                },
+                }),
 
                 ...overrides,
             },

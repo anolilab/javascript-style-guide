@@ -8,13 +8,17 @@ import reactDoctorEslintCounterparts from "./oxlint-react-doctor";
 
 const OXLINT_CONFIG_FILENAME = ".oxlintrc.json";
 
-/** eslint-plugin-oxlint is loosely typed; describe the parts we use. */
+/**
+eslint-plugin-oxlint is loosely typed; describe the parts we use.
+*/
 type OxlintPlugin = {
     buildFromOxlintConfigFile: (file: string) => TypedFlatConfigItem[];
     configs: Record<string, TypedFlatConfigItem[] | undefined>;
 };
 
-/** Checks that the loaded module actually exposes the parts of `eslint-plugin-oxlint` used here. */
+/**
+Checks that the loaded module actually exposes the parts of `eslint-plugin-oxlint` used here.
+*/
 const isOxlintPlugin = (value: unknown): value is OxlintPlugin =>
     typeof value === "object" &&
     value !== null &&
@@ -26,14 +30,18 @@ const isOxlintPlugin = (value: unknown): value is OxlintPlugin =>
 
 type OxlintRuleSetting = string | number | ReadonlyArray<unknown>;
 
-/** An `overrides` entry. `files` and `excludeFiles` are absolute glob patterns once read by `readOxlintFile`. */
+/**
+An `overrides` entry. `files` and `excludeFiles` are absolute glob patterns once read by `readOxlintFile`.
+*/
 type OxlintOverride = {
     excludeFiles?: string[];
     files?: string[];
     rules?: Record<string, OxlintRuleSetting>;
 };
 
-/** The parts of an `.oxlintrc.json` that decide which rules oxlint runs through a JS plugin. */
+/**
+The parts of an `.oxlintrc.json` that decide which rules oxlint runs through a JS plugin.
+*/
 type OxlintFileRules = {
     extends?: string[];
     jsPlugins?: (string | { name: string; specifier: string })[];
@@ -77,13 +85,15 @@ const readOxlintFile = (file: string, seen: ReadonlySet<string> = new Set()): Ox
     for (const parent of parents) {
         const parentFile = resolvePath(dirname(file), parent);
 
-        if (!seen.has(parentFile) && existsSync(parentFile)) {
-            const inherited = readOxlintFile(parentFile, new Set([...seen, file]));
-
-            merged.jsPlugins.push(...(inherited.jsPlugins ?? []));
-            Object.assign(merged.rules, inherited.rules);
-            merged.overrides.push(...(inherited.overrides ?? []));
+        if (seen.has(parentFile) || !existsSync(parentFile)) {
+            continue;
         }
+
+        const inherited = readOxlintFile(parentFile, new Set([...seen, file]));
+
+        merged.jsPlugins.push(...(inherited.jsPlugins ?? []));
+        Object.assign(merged.rules, inherited.rules);
+        merged.overrides.push(...(inherited.overrides ?? []));
     }
 
     merged.jsPlugins.push(...(parsed.jsPlugins ?? []));
@@ -142,10 +152,14 @@ const isOff = (setting: OxlintRuleSetting): boolean => {
     return severity === "off" || severity === 0;
 };
 
-/** `../` segments that a `**` follows, the only case where an ancestor pattern still matches below `cwd`. */
+/**
+`../` segments that a `**` follows, the only case where an ancestor pattern still matches below `cwd`.
+*/
 const ANCESTOR_SEGMENTS = /^(?:\.\.\/)+(?=\*\*(?:\/|$))/;
 
-/** Expresses an absolute oxlint glob as a pattern relative to `cwd`, which is where ESLint resolves `files`. */
+/**
+Expresses an absolute oxlint glob as a pattern relative to `cwd`, which is where ESLint resolves `files`.
+*/
 const toEslintPattern = (pattern: string, cwd: string): string => {
     const relativePattern = relative(cwd, pattern).replaceAll("\\", "/");
 
@@ -154,7 +168,9 @@ const toEslintPattern = (pattern: string, cwd: string): string => {
     return relativePattern.replace(ANCESTOR_SEGMENTS, "");
 };
 
-/** ESLint rejects a present `ignores` that is not an array, so the key is left out when there is nothing to ignore. */
+/**
+ESLint rejects a present `ignores` that is not an array, so the key is left out when there is nothing to ignore.
+*/
 const ignoresOf = (ignores: string[] | undefined): { ignores?: string[] } => (ignores === undefined || ignores.length === 0 ? {} : { ignores });
 
 const turnOffItem = (files: string[], eslintRule: string, ignores?: string[]): TypedFlatConfigItem => {
@@ -166,12 +182,16 @@ const turnOffItem = (files: string[], eslintRule: string, ignores?: string[]): T
     };
 };
 
-/** The files an override applies to, and the files it excludes, as ESLint patterns. */
+/**
+The files an override applies to, and the files it excludes, as ESLint patterns.
+*/
 type OverrideScope = { excludeFiles: string[]; files: string[] };
 
 type OverrideState = { disabledFiles: Record<string, string[]>; items: TypedFlatConfigItem[] };
 
-/** What one override rule contributes: the items it adds, and the files where oxlint no longer runs the base rule. */
+/**
+What one override rule contributes: the items it adds, and the files where oxlint no longer runs the base rule.
+*/
 type RuleEffect = { disabledFiles: string[]; items: TypedFlatConfigItem[] };
 
 const overrideRuleEffect = (eslintRule: string, setting: OxlintRuleSetting, scope: OverrideScope, baseOff: Record<string, "off">): RuleEffect => {
@@ -199,19 +219,23 @@ const overrideTurnOffs = (oxlintFile: OxlintFileRules, loadedRulePrefixes: Reado
         for (const [rule, setting] of rules) {
             const eslintRule = eslintCounterpartOf(rule, loadedRulePrefixes);
 
-            if (eslintRule !== undefined) {
-                const effect = overrideRuleEffect(eslintRule, setting, scope, baseOff);
-
-                state.items.push(...effect.items);
-                state.disabledFiles[eslintRule] = [...(state.disabledFiles[eslintRule] ?? []), ...effect.disabledFiles];
+            if (eslintRule === undefined) {
+                continue;
             }
+
+            const effect = overrideRuleEffect(eslintRule, setting, scope, baseOff);
+
+            state.items.push(...effect.items);
+            state.disabledFiles[eslintRule] = [...(state.disabledFiles[eslintRule] ?? []), ...effect.disabledFiles];
         }
     }
 
     return state;
 };
 
-/** One item per distinct ignore list, so rules that share an exclusion stay a single entry. */
+/**
+One item per distinct ignore list, so rules that share an exclusion stay a single entry.
+*/
 const globalTurnOffItems = (baseOff: Record<string, "off">, disabledFiles: Record<string, string[]>): TypedFlatConfigItem[] => {
     const byIgnores = new Map<string, Record<string, "off">>();
 
@@ -252,7 +276,9 @@ const jsPluginConfigItems = (oxlintFile: OxlintFileRules, loadedRulePrefixes: Re
  */
 const configFileCache = new Map<string, { configs: TypedFlatConfigItem[]; mtimeMs: number }>();
 
-/** Resolves an explicit or auto-discovered `.oxlintrc.json`, returning it only if it exists. */
+/**
+Resolves an explicit or auto-discovered `.oxlintrc.json`, returning it only if it exists.
+*/
 const resolveConfigFile = (configFile: string | undefined, cwd: string): string | undefined => {
     let candidate: string;
 
@@ -267,7 +293,9 @@ const resolveConfigFile = (configFile: string | undefined, cwd: string): string 
     return existsSync(candidate) ? candidate : undefined;
 };
 
-/** Builds the disable-set from an oxlint config file, reusing the cache while its mtime is unchanged. */
+/**
+Builds the disable-set from an oxlint config file, reusing the cache while its mtime is unchanged.
+*/
 const buildFromFileCached = (plugin: OxlintPlugin, file: string): TypedFlatConfigItem[] => {
     const { mtimeMs } = statSync(file);
     const cached = configFileCache.get(file);

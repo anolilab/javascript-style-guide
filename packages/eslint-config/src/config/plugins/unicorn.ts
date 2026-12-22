@@ -43,7 +43,7 @@ export default createConfig<OptionsFiles & OptionsHasPrettier & OptionsOverrides
                     "error",
                     {
                         case: "kebabCase",
-                        ignore: [FILENAME_IGNORE_PATTERN],
+                        ignore: [FILENAME_IGNORE_PATTERN.source],
                     },
                 ],
 
@@ -101,6 +101,9 @@ export default createConfig<OptionsFiles & OptionsHasPrettier & OptionsOverrides
                 ],
 
                 "unicorn/no-abusive-eslint-disable": "error",
+
+                // Fights jsdoc/check-alignment: its fixer strips the leading `*` from JSDoc blocks.
+                "unicorn/no-asterisk-prefix-in-documentation-comments": "off",
 
                 // Renamed from `unicorn/no-array-for-each` in eslint-plugin-unicorn v72.
                 "unicorn/no-for-each": "off",

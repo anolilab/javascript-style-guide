@@ -1,3 +1,27 @@
+## @anolilab/stylelint-config [13.0.0](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/stylelint-config@12.0.0...@anolilab/stylelint-config@13.0.0) (2026-12-23)
+
+### ⚠ BREAKING CHANGES
+
+* **stylelint-config:** stylelint-config-standard 41 requires stylelint 18, so stylelint 15 to 17 are
+no longer supported. Node.js must be ^22.22.2, ^24.15.0 or >=26.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+### Features
+
+* **stylelint-config:** require stylelint 18 ([0eab9ec](https://github.com/anolilab/javascript-style-guide/commit/0eab9ecf06016cec3706e28a8286759590265773))
+
+
+### Dependencies
+
+* **browserslist-config-anolilab:** upgraded to 10.0.1
+* **@anolilab/eslint-config:** upgraded to 32.0.0
+* **@anolilab/prettier-config:** upgraded to 11.0.1
+* **stylelint-config-standard:** 40.0.0 → 41.1.0
+* **stylelint-declaration-block-no-ignored-properties:** 3.0.0 → 3.1.0
+* **stylelint-high-performance-animation:** 2.0.0 → 2.1.0
+* **postcss:** 8.5.31 → 8.5.35
+
 ## @anolilab/stylelint-config [12.0.0](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/stylelint-config@11.1.2...@anolilab/stylelint-config@12.0.0) (2026-10-21)
 
 ### ⚠ BREAKING CHANGES

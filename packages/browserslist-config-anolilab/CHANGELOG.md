@@ -1,3 +1,14 @@
+## browserslist-config-anolilab [10.0.1](https://github.com/anolilab/javascript-style-guide/compare/browserslist-config-anolilab@10.0.0...browserslist-config-anolilab@10.0.1) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies and allow Node.js 26 ([cbce980](https://github.com/anolilab/javascript-style-guide/commit/cbce9808b1cc280f3911117765aa52698232d692))
+
+
+### Dependencies
+
+* **@anolilab/prettier-config:** upgraded to 11.0.1
+
 ## browserslist-config-anolilab [10.0.0](https://github.com/anolilab/javascript-style-guide/compare/browserslist-config-anolilab@9.0.1...browserslist-config-anolilab@10.0.0) (2026-10-21)
 
 ### ⚠ BREAKING CHANGES

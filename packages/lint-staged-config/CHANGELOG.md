@@ -1,3 +1,20 @@
+## @anolilab/lint-staged-config [14.0.1](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/lint-staged-config@14.0.0...@anolilab/lint-staged-config@14.0.1) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies and allow Node.js 26 ([cbce980](https://github.com/anolilab/javascript-style-guide/commit/cbce9808b1cc280f3911117765aa52698232d692))
+
+
+### Dependencies
+
+* **@anolilab/eslint-config:** upgraded to 32.0.0
+* **@anolilab/prettier-config:** upgraded to 11.0.1
+* **eslint:** 10.13.0 → 10.17.0
+* **prettier:** 3.9.10 → 3.10.3
+* **@visulima/fs:** 7.0.0 → 7.0.3
+* **@visulima/package:** ^6.0.0 → ^6.0.3
+* **type-fest:** 5.10.0 → 6.0.3
+
 ## @anolilab/lint-staged-config [14.0.0](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/lint-staged-config@13.0.1...@anolilab/lint-staged-config@14.0.0) (2026-10-21)
 
 ### ⚠ BREAKING CHANGES

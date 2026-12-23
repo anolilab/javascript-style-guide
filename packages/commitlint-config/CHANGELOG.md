@@ -1,3 +1,26 @@
+## @anolilab/commitlint-config [12.0.0](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/commitlint-config@11.0.0...@anolilab/commitlint-config@12.0.0) (2026-12-23)
+
+### ⚠ BREAKING CHANGES
+
+* **commitlint-config:** commitizen 6 and cz-conventional-changelog require Node.js ^22.23.5, ^24.22.3 or
+>=26.13.1.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+### Features
+
+* **commitlint-config:** follow the Node.js range of commitizen 6 ([3b37179](https://github.com/anolilab/javascript-style-guide/commit/3b371798354cd53e77e69b94640f903235e82ae6))
+
+
+### Dependencies
+
+* **@anolilab/eslint-config:** upgraded to 32.0.0
+* **@anolilab/prettier-config:** upgraded to 11.0.1
+* **commitizen:** ^4.3.2 → ^6.1.0
+* **@commitlint/config-conventional:** 21.2.4 → 21.3.0
+* **@commitlint/core:** 21.2.4 → 21.3.0
+* **cz-conventional-changelog:** ^3.3.0 → ^6.1.3
+
 ## @anolilab/commitlint-config [11.0.0](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/commitlint-config@10.1.5...@anolilab/commitlint-config@11.0.0) (2026-10-21)
 
 ### ⚠ BREAKING CHANGES

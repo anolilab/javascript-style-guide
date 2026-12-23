@@ -1,3 +1,16 @@
+## @anolilab/oxfmt-config [1.0.10](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/oxfmt-config@1.0.9...@anolilab/oxfmt-config@1.0.10) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies and allow Node.js 26 ([cbce980](https://github.com/anolilab/javascript-style-guide/commit/cbce9808b1cc280f3911117765aa52698232d692))
+
+
+### Dependencies
+
+* **@anolilab/eslint-config:** upgraded to 32.0.0
+* **@anolilab/prettier-config:** upgraded to 11.0.1
+* **oxfmt:** 0.75.0 → 0.83.0
+
 ## @anolilab/oxfmt-config [1.0.9](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/oxfmt-config@1.0.8...@anolilab/oxfmt-config@1.0.9) (2026-11-04)
 
 

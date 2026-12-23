@@ -1,3 +1,65 @@
+## @anolilab/eslint-config [32.0.0](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/eslint-config@31.0.3...@anolilab/eslint-config@32.0.0) (2026-12-23)
+
+### ⚠ BREAKING CHANGES
+
+* **eslint-config:** eslint-plugin-unicorn 81 requires ESLint >=10.4.0 and adds rules that report new
+problems in existing code.
+
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+
+### Features
+
+* **eslint-config:** update plugins and require ESLint 10.4 ([6590c13](https://github.com/anolilab/javascript-style-guide/commit/6590c13dbfcccb2991e1d280b9a5bc4c796798c1))
+
+### Bug Fixes
+
+* **eslint-config:** exclude Node.js 26.0 to 26.3 from the engine range ([bf26127](https://github.com/anolilab/javascript-style-guide/commit/bf26127917ef2f9200cd8c1b2b5e18c832df7ace))
+
+
+### Dependencies
+
+* **@anolilab/prettier-config:** upgraded to 11.0.1
+* **@eslint-react/eslint-plugin:** 5.28.8 → 5.30.9
+* **@eslint/markdown:** 8.0.3 → 9.1.0
+* **@html-eslint/eslint-plugin:** 0.67.0 → 0.70.0
+* **@html-eslint/parser:** 0.67.0 → 0.70.0
+* **@stylistic/eslint-plugin:** 5.10.0 → 6.1.0
+* **@tanstack/eslint-plugin-query:** 5.104.5 → 5.108.9
+* **@tanstack/eslint-plugin-router:** 1.162.0 → 1.163.0
+* **@unocss/eslint-plugin:** 66.11.0 → 66.14.0
+* **eslint-config-prettier:** 10.1.8 → 10.2.0
+* **eslint-import-resolver-typescript:** ^4.4.5 → ^4.4.6
+* **eslint-plugin-antfu:** 3.2.3 → 3.3.2
+* **eslint-plugin-astro:** 3.2.1 → 3.2.3
+* **eslint-plugin-erasable-syntax-only:** 0.7.2 → 0.7.3
+* **eslint-plugin-import-x:** 4.17.1 → 4.20.4
+* **eslint-plugin-jsdoc:** 65.3.16 → 65.9.1
+* **eslint-plugin-n:** 18.5.0 → 18.6.0
+* **eslint-plugin-oxlint:** 1.89.0 → 1.98.0
+* **eslint-plugin-perfectionist:** 5.13.0 → 5.14.0
+* **eslint-plugin-react-perf:** ^3.3.3 → ^3.4.0
+* **eslint-plugin-react-refresh:** 0.5.7 → 0.5.8
+* **eslint-plugin-react-you-might-not-need-an-effect:** 1.0.2 → 1.4.0
+* **eslint-plugin-regexp:** 3.3.1 → 3.3.3
+* **eslint-plugin-security:** 4.2.0 → 4.2.1
+* **eslint-plugin-sonarjs:** 4.2.2 → 4.2.3
+* **eslint-plugin-storybook:** 10.6.3 → 11.0.7
+* **eslint-plugin-testing-library:** 7.16.2 → 7.16.3
+* **eslint-plugin-toml:** 1.5.0 → 1.5.1
+* **eslint-plugin-unicorn:** 72.0.0 → 81.0.2
+* **eslint-plugin-yml:** 3.9.0 → 3.10.1
+* **eslint-plugin-zod:** 5.2.0 → 5.6.2
+* **jsonc-eslint-parser:** 3.3.0 → 3.3.2
+* **typescript-eslint:** 8.72.0 → 8.76.0
+* **globals:** 17.13.0 → 17.15.0
+* **@visulima/fs:** 7.0.0 → 7.0.3
+* **@visulima/package:** ^6.0.0 → ^6.0.3
+* **tailwind-csstree:** 0.4.2 → 0.4.4
+* **@visulima/tsconfig:** ^3.2.38 → ^4.0.2
+* **@typescript-eslint/parser:** 8.72.0 → 8.76.0
+* **@typescript-eslint/types:** 8.72.0 → 8.76.0
+* **semver:** 7.8.5 → 7.8.6
+
 ## @anolilab/eslint-config [31.0.3](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/eslint-config@31.0.2...@anolilab/eslint-config@31.0.3) (2026-11-04)
 
 

@@ -1,3 +1,21 @@
+## @anolilab/oxlint-config [2.0.4](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/oxlint-config@2.0.3...@anolilab/oxlint-config@2.0.4) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependencies and allow Node.js 26 ([cbce980](https://github.com/anolilab/javascript-style-guide/commit/cbce9808b1cc280f3911117765aa52698232d692))
+
+
+### Dependencies
+
+* **@anolilab/eslint-config:** upgraded to 32.0.0
+* **@anolilab/prettier-config:** upgraded to 11.0.1
+* **eslint-plugin-regexp:** 3.3.1 → 3.3.3
+* **eslint-plugin-sonarjs:** 4.2.2 → 4.2.3
+* **oxlint:** 1.89.0 → 1.98.0
+* **oxlint-plugin-react-doctor:** 0.9.21 → 0.9.23
+* **oxlint-tsgolint:** 7.0.2005 → 7.1.2000
+* **@visulima/tsconfig:** ^3.2.38 → ^4.0.2
+
 ## @anolilab/oxlint-config [2.0.3](https://github.com/anolilab/javascript-style-guide/compare/@anolilab/oxlint-config@2.0.2...@anolilab/oxlint-config@2.0.3) (2026-11-04)
 
 ### Documentation

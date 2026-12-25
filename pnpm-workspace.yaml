@@ -192,7 +192,7 @@ catalogs:
     node:
         cross-env: ^10.1.0
         execa: ^10.2.1
-        globals: 17.15.0
+        globals: 17.15.1
         pkg-pr-new: 0.0.96
         read-pkg: 10.1.0
         rimraf: 6.1.6
@@ -257,7 +257,7 @@ overrides:
     "domutils@<4.1.0": ">=4.1.0 <5"
     # Stay on 4.x: js-yaml 5.x is ESM-only with no default export and breaks
     # multi-semantic-release's `import ... from "js-yaml"`.
-    js-yaml@>=4.0.0 <4.3.0: "^4.3.2"
+    js-yaml@>=4.0.0 <4.3.0: "^4.3.3"
     # The published @anolilab/eslint-config pins import-x 4.17.1, which imports the `makeRe`
     # export that minimatch 11 removed. Sibling packages lint themselves with that config.
     eslint-plugin-import-x@<4.20.4: "4.20.4"
@@ -273,7 +273,7 @@ overrides:
     # GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff; via svgo
     css-what@<8.1.0: "^8.1.0"
     # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w
-    minimatch@>=7.0.0 <11.0.10: "^11.0.20"
+    minimatch@>=7.0.0 <11.0.10: "^11.0.21"
     # GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c
     glob@>=9.0.0 <14.0.6: "^14.0.9"
     # GHSA-rfgr-cjwv-66j6
